@@ -1,0 +1,4 @@
+command: npx -y firecrawl-cli@1.32.0 parse press-release.hwpx --keyless --json
+started: 2026-12-21 01:55:15 KST
+finished: 2026-12-21 01:55:16 KST
+exit code: 1

@@ -1,0 +1,77 @@
+# Claude Code에 키 없는 Firecrawl MCP 붙이기 — 2026-12-21 00:46:09 KST
+# Claude Code 2.1.353, 빈 설정 폴더(CLAUDE_CONFIG_DIR)에서 실행. 경로는 <work>로 바꿔 적었다.
+
+$ claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp
+Added HTTP MCP server firecrawl with URL: https://mcp.firecrawl.dev/v2/mcp to local config
+File modified: <work>/cc-config/.claude.json [project: <work>/cc-proj]
+
+$ claude mcp list
+Checking MCP server health…
+
+firecrawl: https://mcp.firecrawl.dev/v2/mcp (HTTP) - ✔ Connected
+
+# 범위를 바꾸거나 로그인 주소로 바꿔 붙이기 — 2026-12-21 00:53:24 KST, 같은 빈 설정 폴더
+
+$ claude mcp remove firecrawl
+Removed MCP server "firecrawl" from local config
+File modified: <work>/cc-config/.claude.json [project: <work>/cc-proj]
+
+$ claude mcp add --scope user --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp
+Added HTTP MCP server firecrawl with URL: https://mcp.firecrawl.dev/v2/mcp to user config
+File modified: <work>/cc-config/.claude.json
+
+$ claude mcp list
+Checking MCP server health…
+
+firecrawl: https://mcp.firecrawl.dev/v2/mcp (HTTP) - ✔ Connected
+
+$ claude mcp remove firecrawl
+Removed MCP server "firecrawl" from user config
+File modified: <work>/cc-config/.claude.json
+
+$ claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp-oauth
+Added HTTP MCP server firecrawl with URL: https://mcp.firecrawl.dev/v2/mcp-oauth to local config
+File modified: <work>/cc-config/.claude.json [project: <work>/cc-proj]
+
+$ claude mcp list
+Checking MCP server health…
+
+firecrawl: https://mcp.firecrawl.dev/v2/mcp-oauth (HTTP) - ! Needs authentication
+
+# 여기서 멈췄다. 브라우저 로그인(/mcp)은 하지 않았다.
+
+# 기본 범위(local)는 붙인 폴더에서만 보이는지 — 2026-12-21 01:14:23 KST, 같은 빈 설정 폴더
+
+(폴더 cc-proj 에서)
+$ claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp
+Added HTTP MCP server firecrawl with URL: https://mcp.firecrawl.dev/v2/mcp to local config
+File modified: <work>/cc-config/.claude.json [project: <work>/cc-proj]
+
+$ claude mcp list
+firecrawl: https://mcp.firecrawl.dev/v2/mcp (HTTP) - ✔ Connected
+
+(다른 폴더 cc-proj2 에서)
+$ claude mcp list
+No MCP servers configured. Use `claude mcp add` to add a server.
+
+# --scope user 로 붙인 경우의 로그인 주소 바꾸기 — 2026-12-21 02:44:27 KST, 같은 빈 설정 폴더
+# (위 기록처럼 add 에 --scope user 를 빼면 local config 에 붙는다. 넣으면 user config 에 붙는다.)
+
+$ claude mcp add --scope user --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp
+Added HTTP MCP server firecrawl with URL: https://mcp.firecrawl.dev/v2/mcp to user config
+File modified: <work>/cc-config/.claude.json
+
+$ claude mcp remove firecrawl
+Removed MCP server "firecrawl" from user config
+File modified: <work>/cc-config/.claude.json
+
+$ claude mcp add --scope user --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp-oauth
+Added HTTP MCP server firecrawl with URL: https://mcp.firecrawl.dev/v2/mcp-oauth to user config
+File modified: <work>/cc-config/.claude.json
+
+$ claude mcp list
+Checking MCP server health…
+
+firecrawl: https://mcp.firecrawl.dev/v2/mcp-oauth (HTTP) - ! Needs authentication
+
+# 여기서 멈췄다. 브라우저 로그인(/mcp)은 하지 않았다. 확인 뒤 claude mcp remove firecrawl 로 지웠다.

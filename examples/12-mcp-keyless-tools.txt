@@ -1,0 +1,9 @@
+# 키 없는 MCP 서버가 내놓는 도구 — 2026-12-21 00:46:24 KST
+# https://mcp.firecrawl.dev/v2/mcp 에 Authorization 헤더 없이 initialize → tools/list 를 보냈다.
+
+serverInfo: {"name":"firecrawl-fastmcp","version":"3.46.0"}
+
+tools/list 가 돌려준 도구와 인자 이름:
+- firecrawl_scrape: conversationId, domainTools, excludeTags, formats, includeTags, linksOptions, location, lockdown, maxAge, mobile, networkOptions, objective, onlyMainContent, parseOptions, parsers, pdfOptions, profile, proxy, redactPII, removeBase64Images, screenshotOptions, skipTlsVerification, storeInCache, toolDetail, url, waitFor, zeroDataRetention
+- firecrawl_search: categories, conversationId, domainTools, enterprise, excludeDomains, filter, highlights, includeDomains, lane, limit, location, objective, query, scrapeOptions, sources, tbs, toolDetail
+- firecrawl_parse: contentType, conversationId, declaredSizeBytes, excludeTags, filePath, formats, includeTags, jsonOptions, linksOptions, maxAge, objective, onlyMainContent, parseOptions, parsers, pdfOptions, proxy, queryOptions, redactPII, removeBase64Images, skipTlsVerification, storeInCache, uploadRef, zeroDataRetention

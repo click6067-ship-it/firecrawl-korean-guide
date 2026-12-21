@@ -1,0 +1,15 @@
+what: HWPX 첨부를 curl로 직접 받아 tools/hwpx2txt.py 로 글자만 꺼낸 것. Firecrawl을 거치지 않았다.
+command: curl -sSL -o press.hwpx "https://www.korea.kr/common/download.do?fileId=198614359&tblKey=GMN"
+         python3 tools/hwpx2txt.py press.hwpx > press.txt
+started: 2026-12-21 01:13:27 KST
+result: curl HTTP 200, 3,435,792바이트 / hwpx2txt.py 종료 코드 0 / press.txt 46줄, 2,156자(줄바꿈 포함)
+note: 00:41:56 KST에 처음 돌린 결과와 바이트까지 같다. 32-hwpx-local-text.txt 가 그 출력이다.
+check: PDF 첨부의 글자층(pymupdf로 읽음)과 대조. press.txt 의 8자 이상 33줄이 전부 PDF 글자층에 있다(공백을 빼고 비교). 2026-12-21 01:14 KST.
+
+second sample: 2026-12-21 02:25:27 KST. 다른 보도자료 한 건으로 같은 일을 했다(출력은 싣지 않고 수치만 적는다).
+         보도자료: https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794587 (국립생물자원관, 국회와 함께 독도 생물다양성 보전과 미래 논의)
+         command: curl -sSL -o press2.hwpx "https://www.korea.kr/common/download.do?fileId=198614842&tblKey=GMN"
+                  python3 tools/hwpx2txt.py press2.hwpx > press2.txt
+         result: curl HTTP 200, 2,269,114바이트 / hwpx2txt.py 종료 코드 0 / press2.txt 28줄, 1,077자(줄바꿈 포함)
+         check: 같은 글의 PDF 첨부(fileId=198614843, 3쪽)의 글자층과 대조. press2.txt 에서 공백을 빼고 8자 이상인 15줄이 전부 PDF 글자층에 있다.
+note: 위 첫 보도자료의 check 줄에서 "8자 이상 33줄"은 공백을 빼고 센 것이다(공백을 넣고 세면 34줄).

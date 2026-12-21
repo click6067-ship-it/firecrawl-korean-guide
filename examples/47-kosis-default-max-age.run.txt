@@ -1,0 +1,4 @@
+command: npx -y firecrawl-cli@1.32.0 scrape https://kosis.kr/statHtml/statHtml.do\?orgId=101\&tblId=DT_1IN1502 --keyless --format markdown --json
+started: 2026-12-21 02:11:57 KST
+finished: 2026-12-21 02:11:59 KST
+exit code: 0

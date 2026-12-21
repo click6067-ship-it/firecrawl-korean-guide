@@ -1,0 +1,1 @@
+Error: Unsupported file type ".hwpx". Supported extensions: .html, .htm, .pdf, .docx, .doc, .odt, .rtf, .xlsx, .xls

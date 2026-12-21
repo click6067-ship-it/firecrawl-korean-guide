@@ -1,0 +1,4 @@
+# KOSIS OpenAPI를 인증키 없이 불렀을 때 — 2026-12-21 00:49 KST (Firecrawl을 거치지 않음)
+
+$ curl -sS "https://kosis.kr/openapi/Param/statisticsParameterData.do?method=getList&format=json&jsonVD=Y&orgId=101&tblId=DT_1IN1502&itmId=T100&objL1=00&prdSe=Y&newEstPrdCnt=1"
+{"err":"10","errMsg":"인증 KEY값이 누락되었습니다."}

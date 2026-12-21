@@ -1,0 +1,5 @@
+command: curl -sS -X POST https://api.firecrawl.dev/v2/scrape -H 'Content-Type: application/json' -d '{"url":"https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1IN1502","formats":["markdown"],"includeFrames":true,"waitFor":10000,"onlyMainContent":false,"maxAge":0}'
+started: 2026-12-21 01:54:08 KST
+finished: 2026-12-21 01:54:35 KST
+http status: 500
+curl exit code: 0

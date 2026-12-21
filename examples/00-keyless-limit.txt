@@ -1,0 +1,14 @@
+# 키 없는 한도에 걸렸을 때 받은 것 (2026-12-21, KST)
+# 링크 끝의 코드는 가렸다. 나머지는 받은 그대로다.
+
+## 1. CLI — 2026-12-21 00:39:01 KST 시작, 종료 코드 1
+$ npx -y firecrawl-cli@1.32.0 scrape "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794547" --keyless --max-age 0 --format markdown --json
+(stderr)
+Error: You've hit Firecrawl's keyless free tier rate limit. To continue now, create a free API key at https://firecrawl.dev/k/<코드 가림>
+
+Then authenticate with:
+Authorization: Bearer YOUR_API_KEY
+
+## 2. REST — 2026-12-21 00:40:52 KST, HTTP 429, 응답 헤더 retry-after: 4132
+$ curl -sS -X POST https://api.firecrawl.dev/v2/scrape -H 'Content-Type: application/json' -d '{"url": "https://example.com"}'
+{"success":false,"error":"You've hit Firecrawl's keyless free tier rate limit. To continue now, create a free API key at https://firecrawl.dev/k/<코드 가림>\n\nThen authenticate with:\nAuthorization: Bearer YOUR_API_KEY","reason":"credits","retry_after_seconds":4132,"signup_url":"https://firecrawl.dev/k/<코드 가림>"}

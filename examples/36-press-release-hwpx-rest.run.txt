@@ -1,0 +1,5 @@
+command: curl -sS -X POST https://api.firecrawl.dev/v2/scrape -H 'Content-Type: application/json' -d '{"url":"https://www.korea.kr/common/download.do?fileId=198614359&tblKey=GMN","formats":["markdown"],"maxAge":0}'
+started: 2026-12-21 01:55:16 KST
+finished: 2026-12-21 01:55:31 KST
+http status: 500
+curl exit code: 0

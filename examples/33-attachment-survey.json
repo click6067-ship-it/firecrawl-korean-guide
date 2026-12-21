@@ -1,0 +1,172 @@
+{
+  "what": "정책브리핑 보도자료 목록 첫 쪽의 20건을 curl로 직접 열어 첨부 파일 확장자를 센 것. Firecrawl을 거치지 않았다.",
+  "checked_at": "2026-12-21 00:49 KST",
+  "list_url": "https://www.korea.kr/briefing/pressReleaseList.do",
+  "total": 20,
+  "with_pdf": 20,
+  "with_hwpx": 20,
+  "rows": [
+    {
+      "newsId": "156794583",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 6
+    },
+    {
+      "newsId": "156794587",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794586",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794585",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794584",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794582",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794581",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794580",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794579",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794578",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794577",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794576",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794575",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794573",
+      "exts": [
+        "hwpx",
+        "jpg",
+        "pdf"
+      ],
+      "files": 3
+    },
+    {
+      "newsId": "156794572",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794559",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794558",
+      "exts": [
+        "hwpx",
+        "jpg",
+        "pdf"
+      ],
+      "files": 6
+    },
+    {
+      "newsId": "156794547",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794546",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    },
+    {
+      "newsId": "156794544",
+      "exts": [
+        "hwpx",
+        "pdf"
+      ],
+      "files": 2
+    }
+  ]
+}

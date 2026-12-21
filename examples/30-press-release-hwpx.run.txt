@@ -1,0 +1,4 @@
+command: npx -y firecrawl-cli@1.32.0 scrape https://www.korea.kr/common/download.do\?fileId=198614359\&tblKey=GMN --keyless --max-age 0 --format markdown --json
+started: 2026-12-21 01:52:13 KST
+finished: 2026-12-21 01:52:30 KST
+exit code: 1

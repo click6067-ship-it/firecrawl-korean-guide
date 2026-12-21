@@ -1,0 +1,33 @@
+# Codex에 키 없는 Firecrawl MCP 붙이기 — 2026-12-21 00:46:41 KST
+# codex-cli 0.172.0, 빈 설정 폴더(CODEX_HOME)에서 실행.
+
+$ codex mcp add firecrawl --url https://mcp.firecrawl.dev/v2/mcp
+Added global MCP server 'firecrawl'.
+
+$ codex mcp list
+Name       Url                               Bearer Token Env Var  Status   Auth       
+firecrawl  https://mcp.firecrawl.dev/v2/mcp  -                     enabled  Unsupported
+
+$ cat $CODEX_HOME/config.toml
+[mcp_servers.firecrawl]
+url = "https://mcp.firecrawl.dev/v2/mcp"
+
+# 로그인 주소로 바꿔 붙이기 — 2026-12-21 00:53:35 KST, 같은 빈 설정 폴더
+
+$ codex mcp remove firecrawl
+Removed global MCP server 'firecrawl'.
+
+$ codex mcp add firecrawl --url https://mcp.firecrawl.dev/v2/mcp-oauth
+(로그인 절차를 시작하고 기다린다. 로그인하지 않고 90초 뒤 끊었다.)
+
+$ codex mcp list
+Name       Url                                     Bearer Token Env Var  Status   Auth         
+firecrawl  https://mcp.firecrawl.dev/v2/mcp-oauth  -                     enabled  Not logged in
+
+# 여기서 멈췄다. codex mcp login firecrawl 은 하지 않았다.
+
+# 설정 파일의 기본 위치 — 2026-12-21 02:44:41 KST. 위 실행은 CODEX_HOME 으로 빈 폴더를 지정한 것이라, 기본 위치는 CLI 도움말로 확인했다.
+
+$ codex --help | grep -B1 'config.toml`'
+  -c, --config <key=value>
+          Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`.
