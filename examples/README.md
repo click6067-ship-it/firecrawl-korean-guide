@@ -1,8 +1,8 @@
 # 받은 출력과 확인 기록
 
-[README](../README.md) 본문의 근거입니다. 시각은 모두 2026년 12월 21일, 한국 시각(KST)입니다.
+[README](../README.md) 본문의 근거입니다. 시각은 37·38만 2026년 12월 23일이고 나머지는 모두 12월 21일, 한국 시각(KST)입니다.
 
-- **Firecrawl이 준 응답 원본**: 이름이 같은 `.json`과 `.run.txt` 묶음입니다(01, 20, 22, 30, 34~36, 40, 41, 45~47). CLI 실행에는 `.stderr.txt`도 있습니다. `.json`은 CLI의 표준 출력이나 REST 응답 본문 그대로이고, MCP는 응답 스트림에서 JSON-RPC 메시지만 남겼습니다. `.stderr.txt`는 표준 오류, `.run.txt`는 실행한 명령과 시작·끝 시각, 종료 코드(REST와 MCP는 HTTP 상태)입니다. 오류로 끝난 CLI 실행은 `.json`이 빈 파일입니다.
+- **Firecrawl이 준 응답 원본**: 이름이 같은 `.json`과 `.run.txt` 묶음입니다(01, 20, 22, 30, 34~38, 40, 41, 45~47). CLI 실행에는 `.stderr.txt`도 있습니다. `.json`은 CLI의 표준 출력이나 REST 응답 본문 그대로이고, MCP는 응답 스트림에서 JSON-RPC 메시지만 남겼습니다. `.stderr.txt`는 표준 오류, `.run.txt`는 실행한 명령과 시작·끝 시각, 종료 코드(REST와 MCP는 HTTP 상태)입니다. 오류로 끝난 CLI 실행은 `.json`이 빈 파일입니다.
 - **손으로 옮긴 기록**: `.txt` 하나로 된 것입니다(00, 02, 03, 10~12, 21, 31, 44). `$` 줄이 명령, 그 아래가 받은 출력이고 `#` 줄과 괄호 안은 설명입니다. 11의 로그인 대기는 설명으로, 12의 도구 목록은 인자 이름만 추려 적었습니다.
 - **직접 재서 만든 요약과 도구 출력**: 33과 42는 `curl`과 내 브라우저로 잰 수치를 모은 JSON이고, 32와 43은 `tools/`의 스크립트가 낸 출력과 그 실행 기록입니다.
 - 가린 곳은 둘입니다. 00에서 한도 안내 글의 가입 링크 끝 코드를 가렸고, 10에서 임시 폴더 경로를 `<work>`로 바꿔 적었습니다.
@@ -10,6 +10,7 @@
 - 00:39에 CLI의 첫 읽기 요청이 키 없는 한도에 걸렸습니다. 00:40에 REST로 한 번 더 보내 429 응답과 기다릴 시간(4,132초)을 확인한 뒤(00) 읽기 요청을 멈췄고, 그 시간이 지난 01:51부터 다시 보냈습니다. 그 사이의 기록은 Firecrawl에 읽기를 시키지 않는 확인입니다(연결 상태, MCP 도구 목록, `curl`과 내 브라우저로 직접 받기).
 - 01:51 뒤 Firecrawl에 보낸 읽기 요청은 14번입니다: 01, 20, 22, 30, 34, 36, 40(2번), 41(2번), 45(2번), 46, 47. 35는 CLI가 요청을 보내기 전에 막은 것이라 세지 않았습니다. 문서와 `creditsUsed`가 돌아온 여덟 번(01, 20, 22, 34, 40의 둘째, 45의 둘째, 46, 47)에 찍힌 크레딧은 합쳐 14입니다. 나머지 여섯 번은 오류 응답입니다.
 - 실행한 곳: Linux, Node.js 24.21.0, firecrawl-cli 1.32.0. 프록시 뒤라서 CLI를 실행할 때 환경 변수 `NODE_USE_ENV_PROXY=1`을 두었고, 사용 통계를 보내지 않게 `FIRECRAWL_NO_TELEMETRY=1`도 두었습니다. 이 둘은 `.run.txt`의 명령 줄에 보이지 않습니다.
+- 37·38은 12월 23일에 HWPX 오류 글이 바뀌었는지 보려고 따로 보낸 요청 두 번입니다(위 14번에 들지 않음). 둘 다 오류 응답이고, 프록시 밖에서 실행해 `NODE_USE_ENV_PROXY`는 두지 않았고 `FIRECRAWL_NO_TELEMETRY=1`은 두었습니다.
 - 보도자료 출력에는 원문에 실린 담당 부서 문의처가 그대로 들어 있습니다.
 
 | 번호 | 무엇 | Firecrawl | 시각 | 파일 |
@@ -31,6 +32,8 @@
 | `34-hwpx-viewer-include-frames` | 예시 2: 바로보기 주소를 `includeFrames`로 읽기 — 상태 200, 문서 글 없음 | 키 없음, REST | 01:54:35 | [json](34-hwpx-viewer-include-frames.json), [run.txt](34-hwpx-viewer-include-frames.run.txt) |
 | `35-hwpx-parse-local` | 예시 2: 받은 HWPX를 `parse`에 주기 — 오류 | 키 없음, CLI | 01:55:15 | [json](35-hwpx-parse-local.json), [run.txt](35-hwpx-parse-local.run.txt), [stderr.txt](35-hwpx-parse-local.stderr.txt) |
 | `36-press-release-hwpx-rest` | 예시 2: 같은 HWPX 주소를 REST로 보냈을 때 — 500 오류 | 키 없음, REST | 01:55:16 | [json](36-press-release-hwpx-rest.json), [run.txt](36-press-release-hwpx-rest.run.txt) |
+| `37-press-release-hwpx-recheck` | 예시 2: 12월 23일 같은 HWPX 주소를 CLI로 다시 읽기 — 바뀐 오류(처리할 수 없는 파일 형식) | 키 없음, CLI | 12/23 17:52:49 | [json](37-press-release-hwpx-recheck.json), [run.txt](37-press-release-hwpx-recheck.run.txt), [stderr.txt](37-press-release-hwpx-recheck.stderr.txt) |
+| `38-press-release-hwpx-rest-recheck` | 예시 2: 12월 23일 같은 주소를 REST로 다시 보내기 — 500, `SCRAPE_UNSUPPORTED_FILE_ERROR` | 키 없음, REST | 12/23 17:52:16 | [json](38-press-release-hwpx-rest-recheck.json), [run.txt](38-press-release-hwpx-rest-recheck.run.txt) |
 | `40-kosis-table` | 예시 3: KOSIS 통계표 읽기 (`scrape`) 첫 실행 — 오류 | 키 없음, CLI | 01:51:09 | [json](40-kosis-table.json), [run.txt](40-kosis-table.run.txt), [stderr.txt](40-kosis-table.stderr.txt) |
 | `40-kosis-table-run2` | 예시 3: 같은 명령 두 번째 실행 — 상태 200, 표 없음 | 키 없음, CLI | 01:53:34 | [json](40-kosis-table-run2.json), [run.txt](40-kosis-table-run2.run.txt), [stderr.txt](40-kosis-table-run2.stderr.txt) |
 | `41-kosis-include-frames` | 예시 3: 같은 주소를 `includeFrames`·`waitFor`로 읽기 — 오류 | 키 없음, REST | 01:54:08 | [json](41-kosis-include-frames.json), [run.txt](41-kosis-include-frames.run.txt) |

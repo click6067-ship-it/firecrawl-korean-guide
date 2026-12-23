@@ -1,13 +1,13 @@
 # Claude Code·Codex에서 Firecrawl 쓰기: 한국 공공 자료로 해 본 기록
 
-본문의 명령은 2026년 12월 21일(한국 시각)에 직접 실행한 것이고, 실행하지 않은 단계는 그 자리에 적었습니다. 받은 출력은 [examples/](examples/)에 시각과 함께 있습니다(본문에서 줄인 곳은 `...`). Firecrawl 공식 문서에서 한국어판을 찾지 못해([확인 기록](examples/02-docs-languages.txt)) 한국어로 적어 둡니다.
+본문의 명령은 2026년 12월 21일(한국 시각)에 직접 실행한 것이고, 실행하지 않은 단계는 그 자리에 적었습니다. 예시 2의 HWPX 오류는 Firecrawl 쪽이 고친 뒤 12월 23일에 다시 실행해 바뀐 결과를 덧붙였습니다. 받은 출력은 [examples/](examples/)에 시각과 함께 있습니다(본문에서 줄인 곳은 `...`). Firecrawl 공식 문서에서 한국어판을 찾지 못해([확인 기록](examples/02-docs-languages.txt)) 한국어로 적어 둡니다.
 
 준비물: Node.js 22 이상([확인](examples/03-cli-package.txt)), `curl`, `jq`. 연결 절에는 Claude Code나 Codex CLI가, 예시 2·3의 도구에는 Python 3과 Playwright가 필요합니다. `tools/`의 스크립트는 이 저장소를 받은 폴더에서 실행합니다. Linux bash에서 실행했습니다.
 
 ## 무엇을 할 수 있나
 
 Firecrawl은 주소를 주면 그 페이지나 PDF를 마크다운으로 돌려주는 서비스입니다. Claude Code나 Codex에 MCP 서버로 붙이면 에이전트가 웹 검색과 페이지 읽기를 직접 합니다.
-한국 공공 자료 세 가지를 읽혀 봤습니다. 정부 보도자료 PDF는 읽혔고, 같은 글의 HWPX는 오류가 났고, KOSIS 통계표는 여덟 번 불러 한 번도 표가 오지 않았습니다. 그중 네 번은 오류 표시 없이 상태 200이었습니다.
+한국 공공 자료 세 가지를 읽혀 봤습니다. 정부 보도자료 PDF는 읽혔고, 같은 글의 HWPX는 지원하지 않는 형식이라 오류가 났고, KOSIS 통계표는 여덟 번 불러 한 번도 표가 오지 않았습니다. 그중 네 번은 오류 표시 없이 상태 200이었습니다.
 
 ## 키 없이 먼저 해 보기
 
@@ -191,7 +191,7 @@ Scrape ID: 01a2945e-85ae-7399-bec8-0238a6413d82
 
 ## 예시 2: HWPX가 안 될 때
 
-같은 보도자료의 HWPX 주소를 주면 17초 뒤 오류로 끝납니다. 종료 코드는 1이고 `hwpx.json`은 빈 파일입니다.
+같은 보도자료의 HWPX 주소를 주면 오류로 끝납니다. 종료 코드는 1이고 `hwpx.json`은 빈 파일입니다. 12월 21일에는 17초 뒤 아래 오류가 났습니다.
 
 ```bash
 npx -y firecrawl-cli@1.32.0 scrape \
@@ -203,9 +203,17 @@ npx -y firecrawl-cli@1.32.0 scrape \
 Error: All scraping engines failed to retrieve content from this URL. Engines tried: [document]. This usually happens when: (1) The URL is invalid or the page doesn't exist (404), (2) The website is blocking automated access, (3) The website is down or unreachable, (4) The page requires authentication. ...
 ```
 
-오류 글은 주소 오류, 차단, 서버 장애, 로그인 필요를 원인으로 듭니다. 그런데 같은 주소는 `curl`로 받아지고(200, 3,435,792바이트, [기록](examples/31-attachments-direct-download.txt)), 같은 서버의 PDF 주소는 예시 1에서 읽혔습니다. 다른 점은 파일 형식이고, HWP·HWPX는 지원 형식 목록에 없습니다([Document Parsing 문서](https://docs.firecrawl.dev/features/document-parsing)). REST로 보내면 HTTP 500에 `"code":"SCRAPE_ALL_ENGINES_FAILED"`가 옵니다([출력](examples/36-press-release-hwpx-rest.json)).
+이 오류 글은 주소 오류, 차단, 서버 장애, 로그인 필요를 원인으로 들었습니다. 그런데 같은 주소는 `curl`로 받아지고(200, 3,435,792바이트, [기록](examples/31-attachments-direct-download.txt)), 같은 서버의 PDF 주소는 예시 1에서 읽혔습니다. 다른 점은 파일 형식이고, HWP·HWPX는 지원 형식 목록에 없습니다([Document Parsing 문서](https://docs.firecrawl.dev/features/document-parsing)). REST로 보내면 HTTP 500에 `"code":"SCRAPE_ALL_ENGINES_FAILED"`가 왔습니다([출력](examples/36-press-release-hwpx-rest.json)).
 
-이날 해 본 네 가지입니다.
+이 내용을 Firecrawl 지원팀에 알렸더니, HWPX는 지금 지원하지 않는 형식이라 읽기 단계에서 실패한 것이고 오류 글이 원인을 잘못 짚었다는 답이 왔습니다. 다음 날에는 읽을 수 없는 형식이면 그렇다고 밝히는 오류로 바꿨다고 알려 왔습니다. 12월 23일 17:52에 같은 명령을 다시 돌리니 13초 뒤 이렇게 끝났습니다([출력](examples/37-press-release-hwpx-recheck.stderr.txt)).
+
+```text
+Error: The URL returned a file type that Firecrawl cannot process: unrecognized document format (content type: application/x-download;charset=ISO-8859-1). Firecrawl supports HTML web pages, PDFs, and common document formats. ...
+```
+
+이제 오류 글이 원인(처리할 수 없는 파일 형식)을 바로 말합니다. 형식 이름은 HWPX가 아니라 서버가 보낸 `content type`으로 나옵니다. 정책브리핑 서버가 HWPX를 `application/x-download`로 보내기 때문입니다. REST로 보내면 여전히 HTTP 500이고, 코드는 `SCRAPE_UNSUPPORTED_FILE_ERROR`로 바뀌었습니다([출력](examples/38-press-release-hwpx-rest-recheck.json)). 그러니 `SCRAPE_UNSUPPORTED_FILE_ERROR`가 오면 주소나 차단을 의심하지 말고 아래처럼 다른 형식이나 다른 길을 찾습니다.
+
+12월 21일에 해 본 네 가지입니다.
 
 | 방법 | 결과 |
 |---|---|
@@ -295,7 +303,9 @@ jq -r '.markdown' kosis.json | grep -c '전국'
 
 브라우저로 보면 이 화면은 표를 두 겹 안쪽 프레임(`iframe_centerMenu`)에 그립니다. 바깥 문서에 든 것은 그림 둘(로딩 그림, 로고)과 바로가기 링크 둘이고, Firecrawl이 돌려준 것도 그 넷입니다. 로딩 그림은 표가 다 뜬 뒤에도 화면에 보이지 않는 채로 문서에 남아 있었습니다([기록](examples/42-kosis-frames-in-a-browser.json)).
 
-**표를 받는 길.** 이날 된 방법은 내 컴퓨터의 브라우저로 여는 것입니다.
+Firecrawl 지원팀의 설명도 같습니다. KOSIS 표는 브라우저 세션에 묶인 폼 제출로 안쪽 프레임에 채워져서 따로 부를 주소가 없고, 그래서 로딩 화면만 잡히는 일이 잦다고 했습니다. 지금은 KOSIS의 공식 OpenAPI나 표 내려받기가 가장 믿을 만한 길이라는 답이었습니다. 지원팀에 따르면 오류로 끝난 요청은 과금되지 않았고, 로딩 화면만 온 결과는 보통 페이지 읽기로 과금됐습니다.
+
+**표를 받는 길.** 12월 21일에 된 방법은 내 컴퓨터의 브라우저로 여는 것입니다.
 
 ```bash
 npm install playwright@1.60.0
@@ -322,7 +332,7 @@ grep -c '전국' table.tsv
 
 ## 한계와 확인 날짜
 
-- 확인한 날: 2026년 12월 21일(KST). 가격, 한도, 명령은 바뀌니 본문에 링크한 문서를 다시 봅니다.
+- 확인한 날: 2026년 12월 21일(KST). 예시 2의 HWPX 오류만 12월 23일에 다시 확인했습니다. 가격, 한도, 명령은 바뀌니 본문에 링크한 문서를 다시 봅니다.
 - 버전: firecrawl-cli 1.32.0, Node.js 24.21.0, Claude Code 2.1.353, codex-cli 0.172.0, Playwright 1.60.0, 키 없는 MCP 서버 firecrawl-fastmcp 3.46.0.
 - Firecrawl에 넣은 표본은 보도자료 1건과 통계표 1개입니다. KOSIS는 부를 때마다 결과가 갈렸으니(새로 읽기 일곱 번에 오류 4, 표 없는 200이 3) 다른 문서나 표, 다른 날에는 다를 수 있습니다.
 - 하지 않은 것: 가입, API 키 발급, 로그인 연결, Claude Code·Codex 세션 안에서 시키기, claude.ai 커넥터, Codex 앱 플러그인, 키를 넣은 KOSIS OpenAPI 조회.
